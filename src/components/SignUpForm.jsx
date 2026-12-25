@@ -1,3 +1,4 @@
+import useBookingReturn from '../auth/useBookingReturn';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import supabase from '../supabaseClient';
@@ -9,7 +10,7 @@ function SignUpForm() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
-  const [role, setRole] = useState('customer');
+
   const [latitude, setLatitude] = useState(null);
   const [longitude, setLongitude] = useState(null);
 
@@ -24,6 +25,7 @@ function SignUpForm() {
   const [success, setSuccess] = useState('');
 
   const navigate = useNavigate();
+  const { destination, suffix } = useBookingReturn();
 
   const handleSignUp = async (e) => {
     e.preventDefault();
@@ -60,7 +62,7 @@ function SignUpForm() {
         {
           id: userId,
           name,
-          role,
+          role: 'customer',
           email,
           phone,
           address,
@@ -77,7 +79,7 @@ function SignUpForm() {
 
       setSuccess('✅ Account created successfully!');
       setTimeout(() => {
-        navigate('/');
+        navigate(data.session ? destination : '/login' + suffix);
       }, 1500);
     }
 
@@ -85,9 +87,7 @@ function SignUpForm() {
   };
 
   return (
-    <div className="max-w-md mx-auto p-6 bg-base-100 shadow-lg rounded-lg">
-      <h2 className="text-2xl font-bold mb-4">Sign Up</h2>
-
+    <div>
       {error && <div className="text-error text-sm mb-2">❌ {error}</div>}
       {success && <div className="text-success text-sm mb-2">{success}</div>}
 
@@ -164,18 +164,6 @@ function SignUpForm() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
           />
-        </div>
-
-        <div>
-          <label className="label">Role</label>
-          <select
-            className="select select-bordered w-full"
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-          >
-            <option value="customer">Customer</option>
-            <option value="employee">Employee</option>
-          </select>
         </div>
 
         <div className="form-control">
