@@ -21,7 +21,8 @@ function HeroSection() {
         </p>
 
         <div className="w-full max-w-4xl">
-          <a className="inline-block mb-6 bg-white text-indigo-800 font-semibold py-3 px-6 rounded-full" href="/demo">Try the demo · No account needed →</a>
+          <p className="mb-4 text-white font-semibold">Explore with sample data. No personal details or payment required. Reset anytime.</p>
+          <a className="inline-block mb-6 bg-white text-indigo-800 font-semibold py-3 px-6 rounded-full" href="/demo">▶ Try Live Demo</a>
           <SearchBar />
         </div>
       </div>

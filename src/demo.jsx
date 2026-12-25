@@ -47,17 +47,17 @@ function Demo(){
         <button onClick={browse}>Find bikes</button>
         <button onClick={()=>update({screen:'trips'})}>My bookings ({trips.length})</button>
         {rider ? <span>{rider}</span> : <button className="text-indigo-700" onClick={()=>update({screen:'signup',bike:null})}>Demo sign up</button>}
-        <button className="underline" onClick={()=>{if(confirm('Clear this tab’s demo profile and bookings?')) {
+        <button className="rounded-full border-2 border-indigo-700 text-indigo-800 px-4 py-2 hover:bg-indigo-50" onClick={()=>{if(confirm('Clear this tab’s demo profile and bookings?')) {
           try {sessionStorage.removeItem(key);} catch { /* no storage */ }
           setState(initial());window.scrollTo(0,0);
-        }}}>Reset demo</button>
+        }}}><span aria-hidden="true">↻ </span><span>Reset Demo</span></button>
       </nav>
       <p className="text-center text-sm bg-indigo-100 text-indigo-950 p-3">Practice mode · Sample data in this tab only · No real reservations or charges</p>
     </header>
     {screen==='browse' ? <>
       <section className="bg-cover bg-center py-12 px-4" style={{backgroundImage:'linear-gradient(#10152a99,#10152aca),url(/Heroimage.jpg)'}}>
-        <h1 className="text-center text-white text-4xl font-bold mb-3">Ride into adventure</h1>
-        <p className="text-center text-white mb-7">Pick a bike, create a sample profile and try checkout.</p>
+        <h1 className="text-center text-white text-4xl font-bold mb-3">Try the interactive demo</h1>
+        <p className="text-center text-white mb-7">Pick a bike, choose a fictional rider and try checkout with sample data.<br />Manage your bookings or reset anytime to start again.<br /><strong>No personal details or payment required.</strong></p>
         <div className="max-w-3xl mx-auto grid sm:grid-cols-3 gap-4 bg-white rounded-2xl p-5 text-sm font-semibold">
           <label>Pick-up location<select className={field} value={city} onChange={e=>update({city:e.target.value})}>{hubs.map(h=><option key={h}>{h}</option>)}</select></label>
           <label className="min-w-0">Pick-up date<input className={field} type="date" min={day(0)} value={start} onChange={e=>update({start:e.target.value})}/></label>
